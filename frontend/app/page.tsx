@@ -8,10 +8,9 @@ import KpiStrip from '@/components/KpiStrip';
 import FrameworkTable from '@/components/FrameworkTable';
 import UpdatesFeed from '@/components/UpdatesFeed';
 import ExportButtons from '@/components/ExportButtons';
-import Nav from '@/components/Nav';
+import Header from '@/components/Header';
 
 const frameworks = frameworksData as Framework[];
-
 const LAST_UPDATED = '2026-06-05';
 
 export default function Home() {
@@ -21,66 +20,64 @@ export default function Home() {
 
   const upcomingDeadlines = useMemo(() => getUpcomingDeadlines(frameworks, 90), []);
   const upcomingIds = useMemo(() => new Set(upcomingDeadlines.map((f) => f.id)), [upcomingDeadlines]);
+  const filteredForExport = useMemo(() => (
+    statusFilter ? frameworks.filter((f) => f.status === statusFilter) : frameworks
+  ), [statusFilter]);
 
   const handleViewDeadlines = () => {
     setHighlightDeadlines(true);
     setStatusFilter(null);
-    window.scrollTo({ top: 200, behavior: 'smooth' });
+    window.scrollTo({ top: 300, behavior: 'smooth' });
   };
 
-  const filteredForExport = useMemo(() => {
-    if (!statusFilter) return frameworks;
-    return frameworks.filter((f) => f.status === statusFilter);
-  }, [statusFilter]);
-
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950">
-      {/* Top bar */}
-      <header className="sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 shadow-sm">
-        <div className="flex items-center gap-3 px-4 sm:px-6 h-14">
-          <div className="flex items-center gap-2 mr-auto">
-            <svg className="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span className="font-bold text-slate-900 dark:text-slate-100 text-base tracking-tight">
-              AI Regulatory Tracker
+    <div className="min-h-screen flex flex-col bg-[#FAFAF7]">
+
+      {/* ── Header ─────────────────────────────────────────────────────────── */}
+      <Header rightSlot={
+        <>
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Updated {LAST_UPDATED}</span>
+          <div className="w-px h-5 bg-slate-700" />
+          <ExportButtons frameworks={filteredForExport} filteredCount={filteredForExport.length} />
+        </>
+      } />
+
+      {/* ── Deadline alert ──────────────────────────────────────────────────── */}
+      {upcomingDeadlines.length > 0 && !alertDismissed && (
+        <div className="bg-amber-50 border-b border-amber-200 px-6 py-2.5 flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 shrink-0">
+              <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </div>
+            <span className="text-sm font-semibold text-amber-800">
+              {upcomingDeadlines.length} compliance deadline{upcomingDeadlines.length > 1 ? 's' : ''} approaching in the next 90 days
             </span>
           </div>
-          <Nav />
-          <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-            Last updated {LAST_UPDATED}
-          </span>
-          <ExportButtons frameworks={filteredForExport} filteredCount={filteredForExport.length} />
-        </div>
-      </header>
-
-      {/* Deadline alert banner */}
-      {upcomingDeadlines.length > 0 && !alertDismissed && (
-        <div className="bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800 px-4 sm:px-6 py-2 flex items-center gap-3 text-sm">
-          <span className="text-amber-700 dark:text-amber-400 font-medium">
-            ⚠ {upcomingDeadlines.length} compliance deadline{upcomingDeadlines.length > 1 ? 's' : ''} in the next 90 days
-          </span>
           <button
             onClick={handleViewDeadlines}
-            className="text-xs text-amber-600 dark:text-amber-400 underline underline-offset-2 hover:no-underline"
+            className="text-xs font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
           >
-            View
+            Highlight in table
           </button>
           <button
             onClick={() => setAlertDismissed(true)}
-            className="ml-auto text-amber-500 hover:text-amber-700 dark:text-amber-400"
+            className="ml-auto p-1 text-amber-400 hover:text-amber-600 hover:bg-amber-100 rounded transition-colors"
             aria-label="Dismiss"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       )}
 
-      {/* KPI strip */}
-      <div className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-1">
+      {/* ── KPI strip ───────────────────────────────────────────────────────── */}
+      <div className="border-b border-slate-200 bg-[#FAFAF7]">
         <KpiStrip
           frameworks={frameworks}
           activeFilter={statusFilter}
@@ -88,10 +85,10 @@ export default function Home() {
         />
       </div>
 
-      {/* Main content + feed drawer */}
-      <div className="flex flex-1 min-h-0">
-        {/* Table area */}
-        <div className="flex-1 min-w-0 overflow-auto">
+      {/* ── Main content ─────────────────────────────────────────────────────── */}
+      <div className="flex flex-1">
+        {/* Table */}
+        <div className="flex-1 min-w-0">
           <FrameworkTable
             frameworks={frameworks}
             statusFilter={statusFilter}
@@ -100,7 +97,7 @@ export default function Home() {
           />
         </div>
 
-        {/* Feed drawer - hidden on mobile */}
+        {/* Feed drawer */}
         <div className="hidden lg:flex">
           <UpdatesFeed defaultOpen={true} />
         </div>

@@ -1,5 +1,22 @@
 [
   {
+    "id": "trump-eo-promoting-advanced-ai-innovation-security",
+    "name": "Trump EO: Promoting Advanced AI Innovation and Security",
+    "jurisdiction": "US Federal",
+    "region": "US Federal",
+    "category": "Executive Order",
+    "status": "Enacted",
+    "effectiveDate": "2026-06-02",
+    "complianceDeadline": null,
+    "appliesTo": "US federal agencies, defense contractors, AI developers, critical infrastructure operators",
+    "keyRequirements": "Accelerated AI development for national security applications; expanded AI integration in defense and intelligence agencies; streamlined procurement pathways for AI systems in federal use; requirements for AI security assessments of critical infrastructure; directives for advancing AI innovation while safeguarding against adversarial misuse",
+    "penalties": "N/A (policy directive)",
+    "summary": "Signed June 2, 2026, this executive order positions AI advancement as a national security imperative. It directs federal agencies to accelerate AI adoption in defense and intelligence contexts, establishes security assessment requirements for AI deployed in critical infrastructure, and creates expedited procurement channels for approved AI systems. For AI vendors targeting government contracts, this EO opens significant new opportunities while introducing new compliance obligations around security vetting.",
+    "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
+    "lastUpdated": "2026-06-06",
+    "tags": ["executive-order", "national-security", "defense-ai", "critical-infrastructure", "2026"]
+  },
+  {
     "id": "trump-eo-national-policy-framework-ai",
     "name": "Trump EO: National Policy Framework for AI",
     "jurisdiction": "US Federal",

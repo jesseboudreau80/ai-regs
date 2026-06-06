@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.core.config import settings
-from backend.api.routes import frameworks, news
+from backend.api.routes import frameworks, news, blog
 from backend.services import scheduler
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -35,6 +35,7 @@ app.add_middleware(
 
 app.include_router(frameworks.router, prefix="/api/v1")
 app.include_router(news.router, prefix="/api/v1")
+app.include_router(blog.router, prefix="/api/v1")
 
 
 @app.get("/health")

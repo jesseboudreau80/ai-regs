@@ -1,19 +1,37 @@
 import { Framework, FrameworkStatus } from './types';
 
 export const STATUS_COLORS: Record<FrameworkStatus, string> = {
-  Enacted: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-  Pending: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-  Proposed: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400',
-  Voluntary: 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-400',
-  Revoked: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+  Enacted:   'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
+  Pending:   'bg-amber-50  text-amber-700  ring-1 ring-amber-200',
+  Proposed:  'bg-orange-50 text-orange-700 ring-1 ring-orange-200',
+  Voluntary: 'bg-sky-50    text-sky-700    ring-1 ring-sky-200',
+  Revoked:   'bg-red-50    text-red-700    ring-1 ring-red-200',
+};
+
+export const STATUS_DOT: Record<FrameworkStatus, string> = {
+  Enacted:   'bg-emerald-500',
+  Pending:   'bg-amber-500',
+  Proposed:  'bg-orange-500',
+  Voluntary: 'bg-sky-500',
+  Revoked:   'bg-red-500',
 };
 
 export const STATUS_BORDER_COLORS: Record<FrameworkStatus, string> = {
-  Enacted: 'border-l-emerald-500',
-  Pending: 'border-l-amber-500',
-  Proposed: 'border-l-orange-500',
+  Enacted:   'border-l-emerald-500',
+  Pending:   'border-l-amber-500',
+  Proposed:  'border-l-orange-500',
   Voluntary: 'border-l-sky-500',
-  Revoked: 'border-l-red-500',
+  Revoked:   'border-l-red-500',
+};
+
+export const REGION_COLORS: Record<string, string> = {
+  'US Federal':  'bg-blue-50   text-blue-700   ring-1 ring-blue-200',
+  'US State':    'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
+  'EU':          'bg-violet-50 text-violet-700 ring-1 ring-violet-200',
+  'UK':          'bg-rose-50   text-rose-700   ring-1 ring-rose-200',
+  'Asia-Pacific':'bg-teal-50   text-teal-700   ring-1 ring-teal-200',
+  'Americas':    'bg-lime-50   text-lime-700   ring-1 ring-lime-200',
+  'Global':      'bg-slate-100 text-slate-700  ring-1 ring-slate-200',
 };
 
 export function isDeadlineSoon(deadline: string | null, days = 180): boolean {
@@ -59,21 +77,10 @@ export function exportToCSV(frameworks: Framework[]): void {
   ];
 
   const rows = frameworks.map((f) => [
-    f.id,
-    f.name,
-    f.jurisdiction,
-    f.region,
-    f.category,
-    f.status,
-    f.effectiveDate ?? '',
-    f.complianceDeadline ?? '',
-    f.appliesTo,
-    f.keyRequirements,
-    f.penalties,
-    f.summary,
-    f.sourceUrl,
-    f.lastUpdated,
-    f.tags.join('; '),
+    f.id, f.name, f.jurisdiction, f.region, f.category, f.status,
+    f.effectiveDate ?? '', f.complianceDeadline ?? '',
+    f.appliesTo, f.keyRequirements, f.penalties, f.summary,
+    f.sourceUrl, f.lastUpdated, f.tags.join('; '),
   ]);
 
   const csvContent = [headers, ...rows]

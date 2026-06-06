@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import AegisBadge from "@/components/AegisBadge";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,6 +12,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "AI Regulatory Tracker",
   description: "Live dashboard tracking global AI governance frameworks, regulations, and compliance standards.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +25,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-[var(--font-inter)]">{children}</body>
+      <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      </head>
+      <body className="min-h-full flex flex-col font-[var(--font-inter)]">
+        {children}
+        <AegisBadge />
+      </body>
     </html>
   );
 }
