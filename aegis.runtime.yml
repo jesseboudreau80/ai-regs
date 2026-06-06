@@ -1,0 +1,38 @@
+app_id: ai-regs
+canonical_name: AI Regulatory Tracker
+environment: local
+
+ports:
+  frontend: 3019
+  backend: 8119
+
+bind:
+  frontend: 0.0.0.0
+  backend: 127.0.0.1
+
+start_command: ./start.sh
+stop_command: ./stop.sh
+restart_command: ./restart.sh
+status_command: ./status.sh
+
+health_check:
+  endpoint: http://127.0.0.1:3019/
+  interval_seconds: 30
+  timeout_seconds: 5
+
+logs:
+  dir: .logs
+  frontend: .logs/web.log
+  backend: .logs/backend.log
+
+cloudflare:
+  tunnel: reselleros
+  domain: ai-regs.jesseboudreau.com
+  ingress:
+    - hostname: ai-regs.jesseboudreau.com
+      service: http://127.0.0.1:3019
+  cname_required:
+    name: ai-regs
+    zone: jesseboudreau.com
+    target: 82b66414-9142-442e-bded-bb7fc70d7b4c.cfargotunnel.com
+    proxied: true
