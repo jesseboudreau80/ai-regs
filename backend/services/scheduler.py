@@ -1,4 +1,5 @@
 import logging
+import threading
 from apscheduler.schedulers.background import BackgroundScheduler
 
 from backend.services.ingestion import ingest_all
@@ -21,8 +22,8 @@ def start():
     _scheduler.start()
     logger.info("Scheduler started — RSS every 6h, blog posts at 8am/1pm/6pm")
 
-    # Seed on startup
-    ingest_all()
+    # Seed on startup in background — AI scoring makes this slow; don't block uvicorn
+    threading.Thread(target=ingest_all, daemon=True, name="startup-ingest").start()
 
 
 def stop():

@@ -1,7 +1,7 @@
 from datetime import datetime, date
 from typing import Optional
 
-from sqlalchemy import String, Text, Date, DateTime, Boolean, Integer, ForeignKey, func
+from sqlalchemy import String, Text, Date, DateTime, Boolean, Integer, Float, ForeignKey, func
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -57,6 +57,8 @@ class NewsArticle(Base):
     summary: Mapped[str] = mapped_column(Text, nullable=False, default="")
     jurisdiction: Mapped[str] = mapped_column(String(128), nullable=False, default="")
     ingested_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    relevance_score: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    relevance_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     source: Mapped["RssSource"] = relationship(back_populates="articles")
 

@@ -47,12 +47,18 @@ def _slugify(title: str) -> str:
 
 
 def _first_paragraph(md: str) -> str:
+    # Skip markdown headers, bold lines, list-item metadata, and short category tags
+    _SKIP = re.compile(
+        r'^(#|\*\*|-\s*(include|category|tag|this|the|write|title)|category[\s:])',
+        re.I,
+    )
     for line in md.splitlines():
         line = line.strip()
-        if line and not line.startswith("#") and not line.startswith("**"):
+        if line and len(line) >= 50 and not _SKIP.match(line):
             clean = re.sub(r"[*_`]", "", line)
             return clean[:280]
-    return md[:280]
+    # fallback: strip all markdown symbols from first 280 chars
+    return re.sub(r"[*_`#>-]", "", md).strip()[:280]
 
 
 def _call_hermes(prompt: str, max_tokens: int = 1800) -> str:

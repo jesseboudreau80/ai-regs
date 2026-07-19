@@ -6,9 +6,10 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 const LINKS = [
-  { href: '/',     label: 'Frameworks' },
-  { href: '/news', label: 'News Center' },
-  { href: '/blog', label: 'Analysis' },
+  { href: '/',          label: 'Frameworks' },
+  { href: '/news',      label: 'News Center' },
+  { href: '/blog',      label: 'Analysis' },
+  { href: '/assistant', label: 'Assistant' },
 ];
 
 interface Props {

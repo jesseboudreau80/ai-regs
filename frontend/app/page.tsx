@@ -11,7 +11,7 @@ import ExportButtons from '@/components/ExportButtons';
 import Header from '@/components/Header';
 
 const frameworks = frameworksData as Framework[];
-const LAST_UPDATED = '2026-06-05';
+const LAST_UPDATED = new Date().toISOString().slice(0, 10);
 
 export default function Home() {
   const [statusFilter, setStatusFilter] = useState<FrameworkStatus | null>(null);

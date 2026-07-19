@@ -7,3 +7,25 @@ backend/**/*.pyc
 backend/.env
 frontend/.next/
 frontend/node_modules/
+### hygiene-standard ###
+venv/
+.venv/
+env/
+ENV/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.next/
+dist/
+build/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store

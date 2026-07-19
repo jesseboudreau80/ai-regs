@@ -18,6 +18,8 @@ class NewsArticleOut(BaseModel):
     summary: str
     jurisdiction: str
     source: str
+    relevanceScore: Optional[float]
+    relevanceReason: Optional[str]
 
     model_config = {"from_attributes": True}
 
@@ -31,6 +33,8 @@ def _to_out(article: NewsArticle) -> NewsArticleOut:
         summary=article.summary,
         jurisdiction=article.jurisdiction,
         source=article.source.name if article.source else "",
+        relevanceScore=article.relevance_score,
+        relevanceReason=article.relevance_reason,
     )
 
 
